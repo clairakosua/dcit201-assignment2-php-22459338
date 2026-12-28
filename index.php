@@ -1,60 +1,37 @@
 <?php
 // Name: Clair Akosua Denkyira Oduro
 // Student ID: 22459338
-// Question: 1
+// Question: 2
 
 declare(strict_types=1);
 
-require_once 'StudentRecord.php';
+require_once 'FoodItem.php';
+require_once 'SmartPhone.php';
 
-$record = new StudentRecord("22459338", "  Ama Mensah  ");
-echo "Record: {$record->studentId} - {$record->getName()}\n";
-echo "Average with no scores: {$record->getAverage()}\n\n";
+$rice = new FoodItem("Jasmine Rice 5kg", 120, "FD-001", "2027-06-30");
+$milk = new FoodItem("Fresh Milk 1L", 18.50, "FD-002", "2026-12-01");
+$kettle = new ElectronicItem("Electric Kettle", 150, "EL-001", 12);
+$phone = new SmartPhone("Tecno Spark", 1800, "PH-001", 12, 128);
 
-// var_dump shows bool(true) or bool(false)
-echo "Add DCIT 201, 85: ";
-var_dump($record->addScore("DCIT 201", 85));
-echo "Add DCIT 103, 72: ";
-var_dump($record->addScore("DCIT 103", 72));
-echo "Add MATH 121, 58.5: ";
-var_dump($record->addScore("MATH 121", 58.5));
-echo "Add UGRC 110, 120 (above 100): ";
-var_dump($record->addScore("UGRC 110", 120));
-echo "Add UGRC 110, -5 (below 0): ";
-var_dump($record->addScore("UGRC 110", -5));
-echo "Add DCIT 201, 90 (duplicate): ";
-var_dump($record->addScore("DCIT 201", 90));
-echo "Add dcit201, 60 (bad format): ";
-var_dump($record->addScore("dcit201", 60));
-echo "\nCourses: {$record->getCourseCount()}\n";
-echo "DCIT 201 score: {$record->getScore('DCIT 201')}\n";
-echo "Average: {$record->getAverage()}\n";
-echo "Grade for DCIT 201: " . $record->getGrade("DCIT 201") . "\n";
-echo "Grade for DCIT 103: " . $record->getGrade("DCIT 103") . "\n";
-echo "Grade for MATH 121: " . $record->getGrade("MATH 121") . "\n";
-echo "Grade for UGRC 110: " . $record->getGrade("UGRC 110") . "\n";
-echo "\n";
-
-try {
-    $record->setName("   ");
-} catch (InvalidArgumentException $e) {
-    echo "Caught: {$e->getMessage()}\n";
+foreach ([$rice, $milk, $kettle, $phone] as $product) {
+    echo $product->getSummary() . "\n";
 }
 
-try {
-    new StudentRecord("123", "Kofi");
-} catch (InvalidArgumentException $e) {
-    echo "Caught: {$e->getMessage()}\n";
+$today = "2026-12-28";
+echo "\nChecked on $today\n";
+foreach ([$rice, $milk] as $food) {
+    if ($food->isExpired($today)) {
+        echo $food->getSku() . ": expired\n";
+    } else {
+        echo $food->getSku() . ": not expired\n";
+    }
 }
 
-try {
-    echo count($record->scores);
-} catch (Error $e) {
-    echo "Caught: {$e->getMessage()}\n";
-}
+$phone->applyDiscount(10);
+echo "\nAfter 10% discount:\n" . $phone->getSummary() . "\n";
+echo "New price: " . number_format($phone->getPrice(), 2) . "\n\n";
 
-try {
-    $record->studentId = "11111111";
-} catch (Error $e) {
-    echo "Caught: {$e->getMessage()}\n";
-}
+echo "Phone is a Product: ";
+var_dump($phone instanceof Product);
+echo "Parent of SmartPhone: " . get_parent_class($phone) . "\n";
+echo "Parent of ElectronicItem: " . get_parent_class(get_parent_class($phone)) . "\n";
