@@ -159,4 +159,4 @@ Caught: Cannot instantiate abstract class ReportExporter
 
 ## AI use
 
-I used Claude, an AI tool. It wrote the PHP code, ran it to produce the output above and drafted the README answers.
+I used Claude, an AI tool. It pointed out errors in the PHP code I had written, provided steps that guided me through the process to ran it to produce the output above and helped me commit
