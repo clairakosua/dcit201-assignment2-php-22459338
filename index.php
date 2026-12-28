@@ -1,37 +1,31 @@
 <?php
 // Name: Clair Akosua Denkyira Oduro
 // Student ID: 22459338
-// Question: 2
+// Question: 3
 
 declare(strict_types=1);
 
-require_once 'FoodItem.php';
-require_once 'SmartPhone.php';
+require_once 'Payments.php';
 
-$rice = new FoodItem("Jasmine Rice 5kg", 120, "FD-001", "2027-06-30");
-$milk = new FoodItem("Fresh Milk 1L", 18.50, "FD-002", "2026-12-01");
-$kettle = new ElectronicItem("Electric Kettle", 150, "EL-001", 12);
-$phone = new SmartPhone("Tecno Spark", 1800, "PH-001", 12, 128);
+$methods = [
+    new MobileMoney(Network::MTN, "0241234567"),
+    new CardPayment("4111111111111234"),
+    new CashPayment(),
+    new BankTransfer("GCB Bank"),
+];
 
-foreach ([$rice, $milk, $kettle, $phone] as $product) {
-    echo $product->getSummary() . "\n";
+$amount = 200.0;
+$totalFees = 0.0;
+
+foreach ($methods as $method) {
+    echo checkout($method, $amount) . "\n";
+    $totalFees += $method->getFee($amount);
 }
 
-$today = "2026-12-28";
-echo "\nChecked on $today\n";
-foreach ([$rice, $milk] as $food) {
-    if ($food->isExpired($today)) {
-        echo $food->getSku() . ": expired\n";
-    } else {
-        echo $food->getSku() . ": not expired\n";
-    }
+printf("\nTotal fees: GHS %.2f\n\n", $totalFees);
+
+try {
+    new MobileMoney(Network::Telecel, "12345");
+} catch (InvalidArgumentException $e) {
+    echo "Caught: {$e->getMessage()}\n";
 }
-
-$phone->applyDiscount(10);
-echo "\nAfter 10% discount:\n" . $phone->getSummary() . "\n";
-echo "New price: " . number_format($phone->getPrice(), 2) . "\n\n";
-
-echo "Phone is a Product: ";
-var_dump($phone instanceof Product);
-echo "Parent of SmartPhone: " . get_parent_class($phone) . "\n";
-echo "Parent of ElectronicItem: " . get_parent_class(get_parent_class($phone)) . "\n";
